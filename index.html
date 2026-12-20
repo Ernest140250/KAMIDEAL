@@ -1,0 +1,442 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover great electronics, computer accessories, phones and everyday shopping deals at KAMIDEALS.">
+  <title>KAMIDEALS | Smart Shopping Deals</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #17243a;
+      background: #f5f8fc;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #082b59;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #49c5ff;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #49c5ff;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #082b59, #087bc1);
+      color: white;
+      padding: 75px 7%;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 25px;
+      color: #e4f3ff;
+      font-size: 17px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      background: #ffbd36;
+      color: #10213a;
+      padding: 13px 27px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .hero-button:hover {
+      background: #ffd477;
+    }
+
+    .search-area {
+      padding: 30px 7% 10px;
+      text-align: center;
+    }
+
+    .search-area input {
+      width: min(100%, 600px);
+      padding: 15px;
+      border: 1px solid #ccd7e5;
+      border-radius: 8px;
+      font-size: 16px;
+      outline-color: #087bc1;
+    }
+
+    section {
+      padding: 45px 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 29px;
+      margin-bottom: 10px;
+      color: #082b59;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #65748a;
+      margin-bottom: 28px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 15px;
+    }
+
+    .category {
+      background: white;
+      padding: 22px 12px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 12px #10213a0c;
+      font-weight: bold;
+      color: #082b59;
+    }
+
+    .category .emoji {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px #10213a12;
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #fff;
+      padding: 12px;
+    }
+
+    .product-info {
+      padding: 18px;
+    }
+
+    .product-info h3 {
+      color: #082b59;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .buy-button {
+      display: block;
+      background: #087bc1;
+      color: white;
+      text-decoration: none;
+      text-align: center;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .buy-button:hover {
+      background: #082b59;
+    }
+
+    .empty-message {
+      display: none;
+      text-align: center;
+      padding: 25px;
+      color: #65748a;
+      grid-column: 1 / -1;
+    }
+
+    .about {
+      background: #eaf3fc;
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 750px;
+      margin: 12px auto;
+      color: #52647c;
+    }
+
+    .disclosure {
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 18px;
+    }
+
+    footer {
+      background: #082b59;
+      color: white;
+      padding: 30px 7%;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #d5e7f7;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      section {
+        padding: 35px 6%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">KAMI<span>DEALS</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Discover Great Deals!</h1>
+      <p>
+        Find useful electronics, computer accessories,
+        smartphones and everyday products at great prices.
+      </p>
+      <a class="hero-button" href="#products">Explore Products</a>
+    </section>
+
+    <div class="search-area">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search for a product..."
+        aria-label="Search products"
+      >
+    </div>
+
+    <section id="categories">
+      <h2 class="section-title">Shop Categories</h2>
+      <p class="section-description">
+        Explore different types of products.
+      </p>
+
+      <div class="categories">
+        <div class="category">
+          <span class="emoji">📱</span>
+          Phones
+        </div>
+
+        <div class="category">
+          <span class="emoji">💻</span>
+          Computers
+        </div>
+
+        <div class="category">
+          <span class="emoji">⌨️</span>
+          Accessories
+        </div>
+
+        <div class="category">
+          <span class="emoji">🏠</span>
+          Home Products
+        </div>
+
+        <div class="category">
+          <span class="emoji">🎧</span>
+          Electronics
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <h2 class="section-title">Featured Products</h2>
+      <p class="section-description">
+        Check out our selected shopping deals.
+      </p>
+
+      <div class="products" id="productList">
+
+        <!-- PRODUCT 1: YOUR JUMIA AFFILIATE PRODUCT -->
+
+        <article class="product-card">
+          <img
+            src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
+            alt="Wireless keyboard and mouse"
+          >
+
+          <div class="product-info">
+            <h3>Wireless Keyboard and Mouse</h3>
+
+            <p>
+              Enjoy a neat workspace with a wireless
+              keyboard and mouse combo. Visit the seller
+              for current price and product details.
+            </p>
+
+            <a
+              class="buy-button"
+              href="https://jmia.io/BwywoL6"
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+            >
+              Shop Now
+            </a>
+          </div>
+        </article>
+
+        <!-- ADD MORE PRODUCTS HERE WHEN YOU HAVE THEIR LINKS -->
+
+      </div>
+
+      <p class="empty-message" id="emptyMessage">
+        No matching products found.
+      </p>
+
+      <p class="disclosure">
+        Disclosure: KAMIDEALS may earn a commission from
+        eligible purchases made through affiliate links.
+        Product prices and availability may change.
+      </p>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">About KAMIDEALS</h2>
+
+      <p>
+        KAMIDEALS helps shoppers discover useful products
+        and attractive shopping deals online.
+      </p>
+
+      <p>
+        We share product information and direct customers
+        to trusted online shopping platforms where they
+        can view current prices and make purchases.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="logo">KAMI<span>DEALS</span></div>
+
+    <p>Smart Shopping. Better Deals.</p>
+
+    <p>
+      &copy; <span id="year"></span> KAMIDEALS.
+      All rights reserved.
+    </p>
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const productCards = document.querySelectorAll(".product-card");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    searchInput.addEventListener("input", function () {
+      const searchTerm = this.value.toLowerCase().trim();
+      let visibleProducts = 0;
+
+      productCards.forEach(function (card) {
+        const productName = card.innerText.toLowerCase();
+
+        if (productName.includes(searchTerm)) {
+          card.style.display = "block";
+          visibleProducts++;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      emptyMessage.style.display =
+        visibleProducts === 0 ? "block" : "none";
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
+</body>
+</html>
