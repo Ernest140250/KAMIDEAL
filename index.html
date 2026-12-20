@@ -2,636 +2,157 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="description" content="Discover electronics, computer accessories and great online shopping deals at KAMIDEALS.">
-
-  <title>KAMIDEALS | Smart Shopping Deals</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f8fc;
-      color: #17243a;
-      line-height: 1.6;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    header {
-      background: #082b59;
-      color: white;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-    }
-
-    .logo span {
-      color: #49c5ff;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #49c5ff;
-    }
-
-    .hero {
-      background: linear-gradient(120deg, #082b59, #087bc1);
-      color: white;
-      text-align: center;
-      padding: 75px 7%;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 50px);
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto auto 25px;
-      color: #e4f3ff;
-    }
-
-    .hero-button {
-      display: inline-block;
-      background: #ffbd36;
-      color: #10213a;
-      padding: 13px 25px;
-      border-radius: 7px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    section {
-      padding: 45px 7%;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 29px;
-      color: #082b59;
-      margin-bottom: 10px;
-    }
-
-    .section-description {
-      text-align: center;
-      color: #64748b;
-      margin-bottom: 25px;
-    }
-
-    .search-area {
-      padding: 30px 7% 5px;
-      text-align: center;
-    }
-
-    .search-area input {
-      width: min(100%, 600px);
-      padding: 15px;
-      border: 1px solid #ccd7e5;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 15px;
-    }
-
-    .category {
-      background: white;
-      padding: 20px;
-      text-align: center;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px #10213a0c;
-      color: #082b59;
-      font-weight: bold;
-    }
-
-    .category span {
-      display: block;
-      font-size: 32px;
-      margin-bottom: 8px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 22px;
-      margin-top: 25px;
-    }
-
-    .product-card {
-      background: white;
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px #10213a12;
-    }
-
-    .product-card img {
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      padding: 12px;
-      background: white;
-    }
-
-    .product-info {
-      padding: 18px;
-    }
-
-    .product-info h3 {
-      color: #082b59;
-      margin-bottom: 8px;
-    }
-
-    .product-info p {
-      color: #64748b;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .buy-button {
-      display: block;
-      text-align: center;
-      background: #087bc1;
-      color: white;
-      padding: 12px;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 6px;
-    }
-
-    .buy-button:hover {
-      background: #082b59;
-    }
-
-    .updates {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 18px;
-    }
-
-    .update-card {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 3px 12px #10213a0c;
-    }
-
-    .update-card h3 {
-      color: #087bc1;
-      margin-bottom: 8px;
-    }
-
-    .update-card p {
-      color: #64748b;
-    }
-
-    .comments-section {
-      background: #eaf3fc;
-    }
-
-    .comments-box {
-      max-width: 850px;
-      margin: 25px auto 0;
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-    }
-
-    .about {
-      text-align: center;
-    }
-
-    .about p {
-      max-width: 750px;
-      margin: 12px auto;
-      color: #64748b;
-    }
-
-    .disclosure {
-      font-size: 13px;
-      color: #64748b;
-      margin-top: 22px;
-      text-align: center;
-    }
-
-    .share-button {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 11px 20px;
-      border: none;
-      border-radius: 6px;
-      background: #087bc1;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    footer {
-      background: #082b59;
-      color: white;
-      text-align: center;
-      padding: 30px 7%;
-    }
-
-    footer p {
-      color: #d5e7f7;
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    .empty-message {
-      display: none;
-      text-align: center;
-      padding: 20px;
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav {
-        justify-content: center;
-      }
-
-      .hero {
-        padding: 55px 6%;
-      }
-
-      section {
-        padding: 35px 6%;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Shop laptops, shoes, phones, televisions, fashion, beauty and more with KAMIDEAL.">
+<title>KAMIDEAL | Your Online Shopping Gallery</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f6f8;color:#222}
+header{background:#142b50;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:28px;font-weight:bold;color:#ffbd36}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{background:linear-gradient(120deg,#10274b,#245b91);color:white;text-align:center;padding:65px 15px}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{font-size:17px}
+.search{margin:25px auto 0;max-width:450px}
+.search input{width:100%;padding:14px;border:0;border-radius:7px;font-size:15px}
+section{padding:40px 6%}
+.heading{text-align:center;font-size:27px;color:#142b50;margin-bottom:25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 12px #00000012;transition:.2s}
+.product:hover{transform:translateY(-4px)}
+.product img{width:100%;height:190px;object-fit:cover}
+.details{padding:15px}
+.details h3{font-size:18px;color:#142b50;margin-bottom:8px}
+.details p{font-size:13px;color:#666;min-height:38px}
+.buy{display:block;text-align:center;background:#ffbd36;color:#142b50;text-decoration:none;font-weight:bold;padding:12px;margin-top:12px;border-radius:6px}
+.buy:hover{background:#f3a900}
+.about{background:white;text-align:center;line-height:1.8}
+.contact{background:#142b50;color:white;text-align:center;line-height:2}
+.contact h2{color:#ffbd36}
+.whatsapp{display:inline-block;background:#20bd63;color:white;text-decoration:none;padding:12px 23px;border-radius:7px;font-weight:bold;margin-top:15px}
+footer{background:#0b1930;color:white;text-align:center;padding:20px;font-size:13px}
+@media(max-width:600px){
+header{justify-content:center;text-align:center}
+nav{width:100%}
+nav a{display:inline-block;margin:5px}
+.hero h1{font-size:28px}
+}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <div class="logo">KAMI<span>DEALS</span></div>
-
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#categories">Categories</a>
-      <a href="#products">Products</a>
-      <a href="#updates">Updates</a>
-      <a href="#comments">Comments</a>
-      <a href="#about">About</a>
-    </nav>
-  </header>
-
-  <main>
-
-    <section class="hero" id="home">
-      <h1>Discover Great Deals!</h1>
-
-      <p>
-        Find electronics, computer accessories,
-        smartphones and everyday products.
-        Discover your next great shopping deal with KAMIDEALS.
-      </p>
-
-      <a class="hero-button" href="#products">
-        Explore Products
-      </a>
-    </section>
-
-    <div class="search-area">
-      <input
-        type="search"
-        id="searchInput"
-        placeholder="Search for products..."
-        aria-label="Search products"
-      >
-    </div>
-
-    <section id="categories">
-      <h2 class="section-title">Shop Categories</h2>
-
-      <p class="section-description">
-        Explore our shopping categories.
-      </p>
-
-      <div class="categories">
-
-        <div class="category">
-          <span>📱</span>
-          Phones
-        </div>
-
-        <div class="category">
-          <span>💻</span>
-          Computers
-        </div>
-
-        <div class="category">
-          <span>⌨️</span>
-          Accessories
-        </div>
-
-        <div class="category">
-          <span>🏠</span>
-          Home Products
-        </div>
-
-        <div class="category">
-          <span>🎧</span>
-          Electronics
-        </div>
-
-      </div>
-    </section>
-
-    <section id="products">
-      <h2 class="section-title">Featured Products</h2>
-
-      <p class="section-description">
-        Explore products selected for our visitors.
-      </p>
-
-      <div class="products" id="productList">
-
-        <!-- PRODUCT 1 -->
-
-        <article class="product-card">
-
-          <img
-            src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=700&q=80"
-            alt="Wireless keyboard and mouse"
-          >
-
-          <div class="product-info">
-
-            <h3>Wireless Keyboard and Mouse</h3>
-
-            <p>
-              A wireless keyboard and mouse combo
-              for your home, office or study desk.
-              Visit Jumia to check the current price,
-              specifications and availability.
-            </p>
-
-            <a
-              class="buy-button"
-              href="https://jmia.io/BwywoL6"
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-            >
-              Shop Now
-            </a>
-
-          </div>
-        </article>
-
-        <!--
-          ADD NEW PRODUCTS HERE.
-
-          Copy the product-card section above.
-          Change the product name, image, description
-          and affiliate link.
-        -->
-
-      </div>
-
-      <p class="empty-message" id="emptyMessage">
-        No matching products found.
-      </p>
-
-      <p class="disclosure">
-        Affiliate disclosure: KAMIDEALS may earn a commission
-        from eligible purchases made through our affiliate links.
-        Product prices and availability may change.
-      </p>
-    </section>
-
-    <!-- LATEST UPDATES -->
-
-    <section id="updates">
-
-      <h2 class="section-title">Latest Updates & Deals</h2>
-
-      <p class="section-description">
-        News, announcements and shopping updates from KAMIDEALS.
-      </p>
-
-      <div class="updates">
-
-        <article class="update-card">
-          <h3>Welcome to KAMIDEALS!</h3>
-          <p>
-            Discover useful products and shopping deals
-            through our website.
-          </p>
-        </article>
-
-        <article class="update-card">
-          <h3>New Products Coming Soon</h3>
-          <p>
-            We will continue adding more electronics,
-            computer accessories and other products.
-          </p>
-        </article>
-
-      </div>
-
-    </section>
-
-    <!-- CUSTOMER COMMENTS AND DISCUSSIONS -->
-
-    <section class="comments-section" id="comments">
-
-      <h2 class="section-title">
-        Customer Comments & Reviews
-      </h2>
-
-      <p class="section-description">
-        Share your feedback, ask questions and discuss
-        products with the KAMIDEALS community.
-      </p>
-
-      <div class="comments-box">
-
-        <script
-          src="https://giscus.app/client.js"
-          data-repo="Ernest140250/KAMIDEAL"
-          data-repo-id="R_kgDOWasEeA"
-          data-category="General"
-          data-category-id="DIC_kwDOWasEeM4DN7pI"
-          data-mapping="pathname"
-          data-strict="0"
-          data-reactions-enabled="1"
-          data-emit-metadata="0"
-          data-input-position="bottom"
-          data-theme="light"
-          data-lang="en"
-          crossorigin="anonymous"
-          async>
-        </script>
-
-      </div>
-
-    </section>
-
-    <!-- ABOUT -->
-
-    <section class="about" id="about">
-
-      <h2 class="section-title">About KAMIDEALS</h2>
-
-      <p>
-        KAMIDEALS helps shoppers discover useful products
-        and attractive online shopping deals.
-      </p>
-
-      <p>
-        We share product information and direct visitors
-        to online retailers where they can view current
-        prices and make purchases.
-      </p>
-
-      <button class="share-button" id="shareButton">
-        Share KAMIDEALS
-      </button>
-
-    </section>
-
-  </main>
-
-  <footer>
-
-    <div class="logo">KAMI<span>DEALS</span></div>
-
-    <p>Smart Shopping. Better Deals.</p>
-
-    <p>
-      &copy; <span id="year"></span> KAMIDEALS.
-      All rights reserved.
-    </p>
-
-  </footer>
-
-  <script>
-
-    // AUTOMATIC YEAR
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-
-    // PRODUCT SEARCH
-
-    const searchInput =
-      document.getElementById("searchInput");
-
-    const productCards =
-      document.querySelectorAll(".product-card");
-
-    const emptyMessage =
-      document.getElementById("emptyMessage");
-
-    searchInput.addEventListener("input", function () {
-
-      const searchTerm =
-        this.value.toLowerCase().trim();
-
-      let visibleProducts = 0;
-
-      productCards.forEach(function (card) {
-
-        const productName =
-          card.innerText.toLowerCase();
-
-        if (productName.includes(searchTerm)) {
-          card.style.display = "block";
-          visibleProducts++;
-        } else {
-          card.style.display = "none";
-        }
-
-      });
-
-      emptyMessage.style.display =
-        visibleProducts === 0 ? "block" : "none";
-
-    });
-
-
-    // SHARE WEBSITE
-
-    document.getElementById("shareButton")
-      .addEventListener("click", async function () {
-
-        const shareData = {
-          title: "KAMIDEALS",
-          text: "Discover great online shopping deals at KAMIDEALS!",
-          url: window.location.href
-        };
-
-        if (navigator.share) {
-
-          try {
-            await navigator.share(shareData);
-          } catch (error) {
-            // Sharing cancelled by visitor.
-          }
-
-        } else if (navigator.clipboard) {
-
-          try {
-            await navigator.clipboard.writeText(
-              window.location.href
-            );
-
-            alert("Website link copied. You can now share it!");
-
-          } catch (error) {
-            alert("Please copy the website address from your browser.");
-          }
-
-        } else {
-
-          alert("Copy the website address from your browser to share it.");
-
-        }
-
-      });
-
-  </script>
+<header>
+<div class="logo">KAMI<span>DEAL</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Gallery</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Welcome to KAMIDEAL</h1>
+<p>Discover great products. Shop smart and conveniently.</p>
+<div class="search">
+<input type="text" id="searchBox" placeholder="Search the gallery..." oninput="searchProducts()">
+</div>
+</div>
+
+<section id="products">
+<h2 class="heading">Our Shopping Gallery</h2>
+<div class="products">
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700" alt="Laptops">
+<div class="details"><h3>1. Laptops</h3><p>Explore laptops for work, school and business.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700" alt="Shoes">
+<div class="details"><h3>2. Shoes</h3><p>Discover sneakers, casual shoes and footwear.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700" alt="Mobile phones">
+<div class="details"><h3>3. Mobile Phones</h3><p>Explore smartphones and mobile accessories.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=700" alt="Televisions">
+<div class="details"><h3>4. Televisions</h3><p>Discover televisions for your home entertainment.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700" alt="Headphones">
+<div class="details"><h3>5. Headphones</h3><p>Explore headphones, earbuds and audio devices.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700" alt="Watches">
+<div class="details"><h3>6. Watches</h3><p>Find stylish watches for different occasions.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700" alt="Fashion clothing">
+<div class="details"><h3>7. Fashion & Clothing</h3><p>Explore clothing and fashionable styles.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700" alt="Bags">
+<div class="details"><h3>8. Bags</h3><p>Discover backpacks, handbags and travel bags.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700" alt="Beauty products">
+<div class="details"><h3>9. Beauty & Skincare</h3><p>Explore beauty and personal care products.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700" alt="Home appliances">
+<div class="details"><h3>10. Home Appliances</h3><p>Discover useful appliances for your home.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700" alt="Kitchen products">
+<div class="details"><h3>11. Kitchen Products</h3><p>Explore kitchen tools and cooking essentials.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+<div class="product">
+<img src="https://images.unsplash.com/photo-1503602642458-232111445657?w=700" alt="Accessories">
+<div class="details"><h3>12. Accessories</h3><p>Discover useful everyday accessories.</p><a class="buy" href="https://jforce.jumia.com.ng/s/3VQvRvp" target="_blank" rel="noopener">Shop on Jumia</a></div>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<h2 class="heading">About KAMIDEAL</h2>
+<p>KAMIDEAL helps shoppers discover products available through Jumia. Browse our gallery and use the shopping links to explore products on Jumia.</p>
+</section>
+
+<section class="contact" id="contact">
+<h2>Need Shopping Assistance?</h2>
+<p>Contact KAMIDEAL on WhatsApp.</p>
+<a class="whatsapp" href="https://wa.me/2349050689837?text=Hello%20KAMIDEAL%2C%20I%20need%20shopping%20assistance." target="_blank" rel="noopener">Chat with us on WhatsApp</a>
+</section>
+
+<footer>
+<p>© 2026 KAMIDEAL. All Rights Reserved.</p>
+<p>Shop Smart. Shop with KAMIDEAL.</p>
+</footer>
+
+<script>
+function searchProducts(){
+let term=document.getElementById('searchBox').value.toLowerCase();
+document.querySelectorAll('.product').forEach(function(item){
+item.style.display=item.innerText.toLowerCase().includes(term)?'block':'none';
+});
+}
+</script>
 
 </body>
 </html>
